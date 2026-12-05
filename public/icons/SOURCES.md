@@ -28,3 +28,4 @@ Brand SVGs from Simple Icons (CC0). Brand trademarks remain with their owners.
 - googledataflow: https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/googledataflow.svg
 
 Original functional pictograms (not official brand marks): sql, apachebeam, googlecloudrun, googledatastore, googledataplex, openlineage.
+- dataddo: mark extracted from the official logo at https://www.dataddo.com/images/logo/Dataddo.svg (not in Simple Icons)

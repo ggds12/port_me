@@ -32,6 +32,7 @@ export const stack = [
     description:
       "Orquestração de centenas de DAGs e transformações em escala, do agendamento ao processamento distribuído.",
     items: [
+      "Dataddo",
       "Apache Airflow 3",
       "Apache Beam",
       "Google Dataflow",
@@ -91,6 +92,11 @@ export const stack = [
 ] as const;
 
 export const experience = [
+  {
+    role: "Data Intelligence Analyst",
+    company: "Publicis Groupe",
+    period: "2026 · atual",
+  },
   {
     role: "Engenheiro de Dados",
     company: "ONR",

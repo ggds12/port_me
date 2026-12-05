@@ -156,6 +156,17 @@ export function HomeView({ locale }: { locale: Locale }) {
             </div>
             <ul className="timeline" data-reveal="">
               <li>
+                <div className="tl-row pad">
+                  <span className="tl-logo" aria-hidden="true">
+                    <img src="/logos/publicis.png" alt="" width={16} height={16} />
+                  </span>
+                  <span className="tl-name">Publicis Groupe</span>
+                  <span className="tl-role">Data Intelligence Analyst</span>
+                  <span className="tl-date">2026 – {t.experience.present}</span>
+                  <span aria-hidden="true" />
+                </div>
+              </li>
+              <li>
                 <details>
                   <summary>
                     <span className="tl-logo" aria-hidden="true">

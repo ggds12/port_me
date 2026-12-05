@@ -57,7 +57,7 @@ export type Dict = {
     catTitle: string;
     ago: string[];
   };
-  experience: { title: string; summary: string; highlights: string[] };
+  experience: { title: string; present: string; summary: string; highlights: string[] };
   education: { title: string; items: string[] };
   stack: { title: string; note: string; groups: { group: string; tagline: string }[] };
   contact: { before: string; hand: string; text: string; download: string };

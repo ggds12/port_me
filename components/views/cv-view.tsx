@@ -72,6 +72,16 @@ export function CvView({ locale }: { locale: Locale }) {
           <article className="cv-job" data-reveal="">
             <div className="tl-row cv-job-head">
               <span className="tl-logo" aria-hidden="true">
+                <img src="/logos/publicis.png" alt="" width={16} height={16} />
+              </span>
+              <span className="tl-name">Publicis Groupe</span>
+              <span className="tl-role">Data Intelligence Analyst</span>
+              <span className="tl-date">2026 – {t.experience.present}</span>
+            </div>
+          </article>
+          <article className="cv-job" data-reveal="">
+            <div className="tl-row cv-job-head">
+              <span className="tl-logo" aria-hidden="true">
                 <img src="/logos/onr.png" alt="" width={16} height={16} />
               </span>
               <span className="tl-name">ONR</span>

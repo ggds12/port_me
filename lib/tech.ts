@@ -13,6 +13,7 @@ export const tech: Record<string, { icon: string; color: string }> = {
   "Google Dataflow": { icon: "googledataflow", color: "#4285F4" },
   Dataflow: { icon: "googledataflow", color: "#4285F4" },
   RabbitMQ: { icon: "rabbitmq", color: "#FF6600" },
+  Dataddo: { icon: "dataddo", color: "#1793EF" },
   "Azure Pipelines": { icon: "azurepipelines", color: "#2560E0" },
   BigQuery: { icon: "googlebigquery", color: "#669DF6" },
   "Cloud Storage": { icon: "googlecloudstorage", color: "#AECBFA" },

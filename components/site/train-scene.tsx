@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /* ------------------------------------------------------------------ */
 /*  Cena do rodapé: um vale ao entardecer, um viaduto de pedra em      */
-/*  curva e um trem a vapor atravessando.                              */
+/*  curva e um trem a vapor que chegou e ficou: estacionado no viaduto. */
 /*                                                                    */
 /*  Tudo é desenhado em canvas, sem imagens. A paisagem é pintada uma  */
 /*  vez em quatro camadas (céu+serras, vale, viaduto, primeiro plano)  */
@@ -998,9 +998,9 @@ export function TrainScene({ className = "", label }: { className?: string; labe
     /* ---------------------------- animação ---------------------------- */
 
     const unit = () => (H * 0.056) / 100; // px por unidade do trem, com escala 1
-    const speed = () => Math.max(58, W * 0.05);
+    // O trem chegou: fica estacionado no viaduto, só soltando um vapor calmo.
+    const REST = 0.7; // posição da frente da locomotiva, em fração do trilho
     let head = 0;
-    let wait = 0;
     let puffs: Puff[] = [];
     let chuff = 0;
     let clock = 0;
@@ -1084,19 +1084,15 @@ export function TrainScene({ className = "", label }: { className?: string; labe
       ctx.drawImage(layers[2], ox[2] - M, 0, W + M * 2, H);
 
       // ---- trem ----
-      if (wait > 0) wait -= dt;
-      else if (!reduce) head += speed() * dt;
       ctx.save();
       ctx.translate(ox[2], 0);
       let chimney: { x: number; y: number; s: number; ang: number } | null = null;
       let front = head;
-      let tail = head;
       const u0 = unit();
       for (const car of cars) {
         const s = at(front - car.L * u0 * at(front).s * 0.5).s;
         const len = car.L * u0 * s;
         const back = front - len;
-        tail = back;
         const a = at(back);
         const b = at(front);
         if (b.x > -M - 60 && a.x < W + M + 60) {
@@ -1159,12 +1155,6 @@ export function TrainScene({ className = "", label }: { className?: string; labe
         }
         front = back - 5 * u0 * s;
       }
-      if (wait <= 0 && !reduce && tail > total + W * 0.04) {
-        head = -W * 0.04;
-        wait = 3;
-        puffs = puffs.slice();
-      }
-
       // parapeito da frente: esconde a base das rodas
       const segs = 70;
       ctx.fillStyle = p.stone[0];
@@ -1189,18 +1179,18 @@ export function TrainScene({ className = "", label }: { className?: string; labe
       }
       ctx.stroke();
 
-      // vapor: sai em baforadas ritmadas e se desfaz no vento
-      if (chimney && !reduce && wait <= 0) {
+      // vapor: parado, a locomotiva só respira — fios lentos que sobem e se desfazem no vento
+      if (chimney && !reduce) {
         chuff -= dt;
         if (chuff <= 0) {
-          chuff = 0.075;
-          const beat = 0.6 + 0.4 * Math.abs(Math.sin(clock * 5.2));
-          for (let k = 0; k < 2; k++) {
+          chuff = 0.32 + Math.random() * 0.25;
+          const beat = 0.45 + 0.25 * Math.abs(Math.sin(clock * 0.9));
+          for (let k = 0; k < 1; k++) {
             puffs.push({
               x: chimney.x + (Math.random() - 0.5) * 2,
               y: chimney.y,
-              vx: -speed() * 0.2 + (Math.random() - 0.5) * 12,
-              vy: -H * (0.055 + Math.random() * 0.04) * beat,
+              vx: (Math.random() - 0.5) * 8,
+              vy: -H * (0.045 + Math.random() * 0.03) * beat,
               r: H * (0.008 + Math.random() * 0.004) * chimney.s,
               life: 0,
               max: 3.4 + Math.random() * 2.2,
@@ -1267,13 +1257,12 @@ export function TrainScene({ className = "", label }: { className?: string; labe
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const keep = total ? head / total : 0.3;
       W = Math.max(320, rect.width);
       H = Math.max(240, rect.height);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       build();
-      head = total * (reduce ? 0.7 : first ? 0.3 : keep);
+      head = total * REST;
       puffs = [];
       if (first && !reduce) {
         // adianta dois segundos de simulação: o trem já aparece soltando vapor

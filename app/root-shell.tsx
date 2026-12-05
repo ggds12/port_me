@@ -38,7 +38,7 @@ export function pageMetadata(locale: Locale, page: "home" | "cv"): Metadata {
     authors: [{ name: profile.fullName, url: profile.links.github }],
     creator: profile.fullName,
     applicationName: profile.fullName,
-    keywords: [profile.fullName, "Gustavo Gomes", "ggds12", "Data Engineer", "Engenheiro de Dados", "Ingeniero de Datos"],
+    keywords: [profile.fullName, "Gustavo Gomes", "ggds12", "Data Intelligence Analyst", "Publicis Groupe", "Data Engineer", "Engenheiro de Dados", "Ingeniero de Datos"],
     icons: { icon: "/icon.svg" },
     alternates: {
       canonical: path(locale),
@@ -60,7 +60,8 @@ const jsonLd = {
       name: profile.fullName,
       alternateName: ["Gustavo Gomes", "ggds12"],
       url: siteUrl,
-      jobTitle: "Data Engineer",
+      jobTitle: "Data Intelligence Analyst",
+      worksFor: { "@type": "Organization", name: "Publicis Groupe" },
       description: profile.bio,
       knowsAbout: ["Data Engineering", "Go", "Python", "SQL", "Apache Airflow", "Apache Beam", "BigQuery"],
       sameAs: [profile.links.github, profile.links.linkedin],

@@ -4,7 +4,7 @@ export const cv = {
     { label: "Linguagens", items: ["Go", "Python", "SQL"] },
     {
       label: "Orquestração",
-      items: ["Apache Airflow", "Apache Beam", "RabbitMQ"],
+      items: ["Dataddo", "Apache Airflow", "Apache Beam", "RabbitMQ"],
     },
     {
       label: "GCP",
@@ -21,6 +21,11 @@ export const cv = {
     { label: "Infra", items: ["Docker", "Kubernetes", "Terraform", "Redis"] },
   ],
   roles: [
+    {
+      title: "Data Intelligence Analyst",
+      company: "Publicis Groupe",
+      period: "2026 — atual",
+    },
     {
       title: "Engenheiro de Dados",
       company: "ONR",

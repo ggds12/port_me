@@ -6,6 +6,7 @@
   "Google Dataflow": "googledataflow",
   "Dataflow": "googledataflow",
   "RabbitMQ": "rabbitmq",
+  "Dataddo": "dataddo",
   "Azure Pipelines": "azurepipelines",
   "BigQuery": "googlebigquery",
   "Cloud Storage": "googlecloudstorage",
